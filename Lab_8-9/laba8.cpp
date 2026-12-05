@@ -1,25 +1,25 @@
 #include <iostream>
-#include <cmath>     // Для sin, cos, M_PI
-#include <iomanip>   // Для setprecision
+#include <cmath> 
+#include <iomanip>  
 #include <windows.h>
 
 using namespace std;
 
-// Если M_PI не определен
 #ifndef M_PI 
 #define M_PI 3.14159265358979323846
 #endif
 
 // Подынтегральная функция:
-// f(x) = 2.8*x + 2.5*cos(x) - 1.3
-double f(double x) {
+double f(double x) 
+{
     return 2.8 * x + 2.5 * cos(x) - 1.3;
 }
 
 // Точное значение интеграла (через первообразную формулу Ньютона-Лейбница)
-// F(x) = 1.4*x^2 + 2.5*sin(x) - 1.3*x
-double exactIntegral(double a, double b) {
-    auto F = [](double x) {
+double exactIntegral(double a, double b) 
+{
+    auto F = [](double x) 
+    {
         return 1.4 * x * x + 2.5 * sin(x) - 1.3 * x;
     };
     return F(b) - F(a);
@@ -34,10 +34,12 @@ double exactIntegral(double a, double b) {
  * высота которых берется по ЛЕВОМУ краю каждого интервала: x_k = a + k*h.
  * Формула: I ≈ h * (y_0 + y_1 + y_2 + ... + y_{n-1})
  * ========================================================================= */
-double leftRectangles(double a, double b, int n) {
+double leftRectangles(double a, double b, int n) 
+{
     double h = (b - a) / n;
     double sum = 0.0;
-    for (int k = 0; k < n; ++k) {
+    for (int k = 0; k < n; ++k) 
+    {
         double xk = a + k * h;
         sum += f(xk); // Суммируем значения от y_0 до y_{n-1}
     }
@@ -52,10 +54,12 @@ double leftRectangles(double a, double b, int n) {
  * определяется по ПРАВОМУ краю отрезка: x_k = a + k*h (при k от 1 до n).
  * Формула: I ≈ h * (y_1 + y_2 + y_3 + ... + y_n)
  * ========================================================================= */
-double rightRectangles(double a, double b, int n) {
+double rightRectangles(double a, double b, int n) 
+{
     double h = (b - a) / n;
     double sum = 0.0;
-    for (int k = 1; k <= n; ++k) {
+    for (int k = 1; k <= n; ++k) 
+    {
         double xk = a + k * h;
         sum += f(xk); // Суммируем значения от y_1 до y_n
     }
@@ -71,10 +75,12 @@ double rightRectangles(double a, double b, int n) {
  * Крайние точки y_0 и y_n берутся с коэффициентом 1, а все внутренние — с коэф. 2.
  * Формула: I ≈ h * ( (y_0 + y_n)/2 + y_1 + y_2 + ... + y_{n-1} )
  * ========================================================================= */
-double trapezoidalRule(double a, double b, int n) {
+double trapezoidalRule(double a, double b, int n) 
+{
     double h = (b - a) / n;
     double sum = (f(a) + f(b)) / 2.0; // Полусумма оснований на краях (y_0 и y_n)
-    for (int k = 1; k < n; ++k) {
+    for (int k = 1; k < n; ++k) 
+    {
         double xk = a + k * h;
         sum += f(xk);              // Внутренние узлы с коэффициентом 1 (внутри суммы)
     }
@@ -93,7 +99,8 @@ double trapezoidalRule(double a, double b, int n) {
  * - Четные узлы (y_2, y_4, ...) умножаются на 2
  * Формула: I ≈ (h / 3) * [ (y_0 + y_n) + 4*(нечетные) + 2*(четные) ]
  * ========================================================================= */
-double simpsonRule(double a, double b, int n) {
+double simpsonRule(double a, double b, int n) 
+{
     if (n % 2 != 0) n++; // Метод требует четного n, корректируем если нужно
     double h = (b - a) / n;
     double sum = f(a) + f(b); // y_0 + y_n (коэффициент 1)
@@ -101,11 +108,16 @@ double simpsonRule(double a, double b, int n) {
     double sum_odd = 0.0;  // Сумма для нечетных индексов (умножим на 4)
     double sum_even = 0.0; // Сумма для четных индексов (умножим на 2)
 
-    for (int k = 1; k < n; ++k) {
+    for (int k = 1; k < n; ++k) 
+    {
         double xk = a + k * h;
-        if (k % 2 == 0) {
+        if (k % 2 == 0) 
+        {
             sum_even += f(xk); // Четные узлы
-        } else {
+        }
+        
+        else 
+        {
             sum_odd += f(xk);  // Нечетные узлы
         }
     }
@@ -113,7 +125,8 @@ double simpsonRule(double a, double b, int n) {
     return (h / 3.0) * (sum + 4.0 * sum_odd + 2.0 * sum_even);
 }
 
-int main() {
+int main() 
+{
 
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
@@ -128,7 +141,6 @@ int main() {
     cout << "Введите значение k (разбиения): ";
     cin >> k_val;
 
-    // Вывод вещественных чисел ровно с 4 знаками после запятой
     cout << fixed << setprecision(4);
 
     cout << "\n========================================\n";
@@ -140,7 +152,8 @@ int main() {
     // (показывает, как растет точность при уменьшении шага h)
     int n_variants[2] = {k_val, 10 * k_val};
 
-    for (int i = 0; i < 2; ++i) {
+    for (int i = 0; i < 2; ++i) 
+    {
         int n = n_variants[i];
         cout << "----------------------------------------\n";
         cout << " РЕЗУЛЬТАТЫ ПРИ n = " << n << ":\n";
@@ -153,13 +166,17 @@ int main() {
 
     return 0;
 }
-double f(double x) {
+
+double f(double x) 
+{
     return 2.8 * x + 2.5 * cos(x) - 1.3;
 }
 
 // Точное значение интеграла (через первообразную формулу Ньютона-Лейбница)
-double exactIntegral(double a, double b) {
-    auto F = [](double x) {
+double exactIntegral(double a, double b) 
+{
+    auto F = [](double x) 
+    {
         return 1.4 * x * x + 2.5 * sin(x) - 1.3 * x;
     };
     return F(b) - F(a);
@@ -167,10 +184,12 @@ double exactIntegral(double a, double b) {
 
 // 1. МЕТОД ЛЕВЫХ ПРЯМОУГОЛЬНИКОВ
 // Заменяем кривую ступеньками. Высоту берем по левому краю отрезка.
-double leftRectangles(double a, double b, int n) {
+double leftRectangles(double a, double b, int n) 
+{
     double h = (b - a) / n; // Шаг: чем больше n, тем меньше шаг и точнее результат
     double sum = 0.0;
-    for (int k = 0; k < n; ++k) {
+    for (int k = 0; k < n; ++k) 
+    {
         double xk = a + k * h;
         sum += f(xk);
     }
@@ -179,10 +198,12 @@ double leftRectangles(double a, double b, int n) {
 
 // 2. МЕТОД ПРАВЫХ ПРЯМОУГОЛЬНИКОВ
 // То же самое, но высота каждой ступеньки берется по правому краю отрезка.
-double rightRectangles(double a, double b, int n) {
+double rightRectangles(double a, double b, int n) 
+{
     double h = (b - a) / n;
     double sum = 0.0;
-    for (int k = 1; k <= n; ++k) {
+    for (int k = 1; k <= n; ++k) 
+    {
         double xk = a + k * h;
         sum += f(xk);
     }
@@ -192,10 +213,12 @@ double rightRectangles(double a, double b, int n) {
 // 3. МЕТОД ТРАПЕЦИЙ
 // Вместо плоских ступенек делаем трапеции с наклонной крышей.
 // Они точнее повторяют наклон графика, чем прямоугольники.
-double trapezoidalRule(double a, double b, int n) {
+double trapezoidalRule(double a, double b, int n) 
+{
     double h = (b - a) / n;
     double sum = (f(a) + f(b)) / 2.0; // Крайние точки
-    for (int k = 1; k < n; ++k) {
+    for (int k = 1; k < n; ++k) 
+    {
         double xk = a + k * h;
         sum += f(xk);              // Внутренние точки с коэффициентом 1
     }
@@ -205,7 +228,8 @@ double trapezoidalRule(double a, double b, int n) {
 // 4. МЕТОД СИМПСОНА (МЕТОД ПАРАБОЛ)
 // Самый точный метод: соединяет точки дугами парабол.
 // Требует четного n: концы идут с коэф. 1, нечетные точки умножаются на 4, четные — на 2.
-double simpsonRule(double a, double b, int n) {
+double simpsonRule(double a, double b, int n) 
+{
     if (n % 2 != 0) n++; // На всякий случай делаем n четным
     double h = (b - a) / n;
     double sum = f(a) + f(b);
@@ -213,11 +237,16 @@ double simpsonRule(double a, double b, int n) {
     double sum_odd = 0.0;  // Нечетные индексы (умножим на 4)
     double sum_even = 0.0; // Четные индексы (умножим на 2)
 
-    for (int k = 1; k < n; ++k) {
+    for (int k = 1; k < n; ++k) 
+    {
         double xk = a + k * h;
-        if (k % 2 == 0) {
+        if (k % 2 == 0) 
+        {
             sum_even += f(xk);
-        } else {
+        } 
+        
+        else 
+        {
             sum_odd += f(xk);
         }
     }
@@ -227,7 +256,6 @@ double simpsonRule(double a, double b, int n) {
 
 int main() {
 
-    //установка русификатора
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
 
