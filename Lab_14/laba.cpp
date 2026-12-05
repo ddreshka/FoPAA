@@ -8,14 +8,14 @@
 
 using namespace std;
 
-// Функция для генерации случайного вещественного числа в диапазоне [minVal, maxVal]
+// для генерации случайного вещественного числа в диапазоне [minVal, maxVal]
 double randomDouble(double minVal, double maxVal) 
 {
     double f = (double)rand() / RAND_MAX;
     return minVal + f * (maxVal - minVal);
 }
 
-// Функция для заполнения и вывода матрицы на экран
+// для заполнения и вывода матрицы на экран
 void fillAndPrintMatrix(vector<vector<double>>& mat, int m, int n, double k, char name) 
 {
     cout << "\nМатрица " << name << ":\n";
@@ -30,13 +30,12 @@ void fillAndPrintMatrix(vector<vector<double>>& mat, int m, int n, double k, cha
     }
 }
 
-// Функция подсчета суммы отрицательных элементов в четных строках (2-я, 4-я и т.д.)
+// подсчет суммы отрицательных элементов в четных строках
 double sumNegInEvenRows(const vector<vector<double>>& mat, int m, int n) 
 {
     double sum = 0.0;
     for (int i = 0; i < m; i++) 
     {
-        // В пользовательской нумерации (с 1) четные строки имеют нечетные индексы (1, 3...)
         if ((i + 1) % 2 == 0) 
         { 
             for (int j = 0; j < n; j++) 
@@ -60,7 +59,6 @@ int main()
     int m, n;
     double k;
 
-    // Ввод и проверка размеров матрицы
     do 
     {
         cout << "Введите количество строк m (2 <= m <= 5): ";
@@ -75,7 +73,6 @@ int main()
     } 
     while (n < 2 || n > 6);
 
-    // Ввод и проверка параметра k
     do 
     {
         cout << "Введите значение k (1.5 <= k <= 4.5): ";
@@ -83,17 +80,16 @@ int main()
     } 
     while (k < 1.5 || k > 4.5);
 
-    // Создание трех матриц A, B, C
+    // 3 матрицы A, B, C
     vector<vector<double>> A(m, vector<double>(n));
     vector<vector<double>> B(m, vector<double>(n));
     vector<vector<double>> C(m, vector<double>(n));
 
-    // Заполнение и вывод матриц
+    // заполнение и вывод матриц
     fillAndPrintMatrix(A, m, n, k, 'A');
     fillAndPrintMatrix(B, m, n, k, 'B');
     fillAndPrintMatrix(C, m, n, k, 'C');
 
-    // Вычисление сумм для каждой матрицы
     double sumA = sumNegInEvenRows(A, m, n);
     double sumB = sumNegInEvenRows(B, m, n);
     double sumC = sumNegInEvenRows(C, m, n);
@@ -103,12 +99,10 @@ int main()
     cout << "Сумма B = " << sumB << endl;
     cout << "Сумма C = " << sumC << endl;
 
-    // Поиск максимальной суммы
     double maxSum = sumA;
     if (sumB > maxSum) maxSum = sumB;
     if (sumC > maxSum) maxSum = sumC;
 
-    // Вывод имени (имен) матриц с учетом погрешности вещественных чисел
     const double EPS = 1e-6;
     cout << "\nМатрица(ы) с максимальной суммой: ";
     if (fabs(sumA - maxSum) < EPS) cout << "A ";
