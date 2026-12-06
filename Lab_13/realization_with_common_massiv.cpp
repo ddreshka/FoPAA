@@ -33,7 +33,7 @@ int main()
 
     cout << "Введите " << n << " строк(и), каждая не более 50 символов:\n";
 
-    for (int i = 0; i < n; ++i) 
+    for (int i = 0; i < n; i++) 
     {
         while (true) 
         {
