@@ -17,47 +17,48 @@ int main()
 
     double a, b;
     double tochnost = 0.005;
-
-    cout << "Введите начало интервала a: "; cin >> a;
-    cout << "Введите конец интервала b: "; cin >> b;
-
-    if ((b <= a) || (b - a > 1) || (f(a) * f(b) >= 0) )
+    do 
     {
-        cout << "Ошибка в некорректности интервала.\n";
-        return 1;
-    }
+        cout << "Введите начало интервала a: "; cin >> a;
+        cout << "Введите конец интервала b: "; cin >> b;
 
-    else
-    {
-        cout << "\nСчетчик\t\ta\t\tb\t\tx1\t\tf(x1)\n";
-        cout << fixed << setprecision(5);
-
-        double x1;
-        int schetchik = 1;
-
-        // Цикл метода деления отрезка пополам
-        while ((b - a) / 2.0 > tochnost) 
+        if ((b <= a) || (b - a > 1) || (f(a) * f(b) >= 0))
         {
-            x1 = (a + b) / 2.0;
-            double fx1 = f(x1);
-
-            cout <<  schetchik << "\t\t" << a << "\t\t" << b << "\t\t" << x1 << setw(17) << fx1 << "\n";
-
-            // Проверка знака и выбор нового интервала
-            if (f(a) * fx1 < 0) 
-            b = x1;
-
-            else 
-            a = x1;
-
-            schetchik++;
+            cout << "Ошибка в некорректности интервала.\n";
+            cin.clear ();
+            cin.ignore(10000, '\n');
         }
+    } 
+    while ((b <= a) || (b - a > 1) || (f(a) * f(b) >= 0));
 
+    cout << "\nСчетчик\t\ta\t\tb\t\tx1\t\tf(x1)\n";
+    cout << fixed << setprecision(5);
+
+    double x1;
+    int schetchik = 1;
+
+    // Цикл метода деления отрезка пополам
+    while ((b - a) / 2.0 > tochnost) 
+    {
         x1 = (a + b) / 2.0;
-        cout << "---------------------------------------------------------\n";
-        cout << "Найденное значение корня: x = " << x1 << "\n";
-        cout << "Значение функции в корне: f(x) = " << f(x1) << "\n";
+        double fx1 = f(x1);
+
+        cout <<  schetchik << "\t\t" << a << "\t\t" << b << "\t\t" << x1 << setw(17) << fx1 << "\n";
+
+        // Проверка знака и выбор нового интервала
+        if (f(a) * fx1 < 0) 
+        b = x1;
+
+        else 
+        a = x1;
+
+        schetchik++;
     }
+
+    x1 = (a + b) / 2.0;
+    cout << "---------------------------------------------------------\n";
+    cout << "Найденное значение корня: x = " << x1 << "\n";
+    cout << "Значение функции в корне: f(x) = " << f(x1) << "\n";
 
     return 0;
 }
