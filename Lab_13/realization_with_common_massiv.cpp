@@ -58,7 +58,7 @@ int main()
     {
         int count = 0;
         
-        for (int j = 0; stroki[i][j] != '\0'; ++j) 
+        for (int j = 0; stroki[i][j] != '\0'; j++) 
         {
             char c = stroki[i][j];
             if (c == 'w' || c == 'W' || c == 'g' || c == 'G' || c == 'd' || c == 'D' || c == 'f' || c == 'F') 
