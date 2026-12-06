@@ -1,6 +1,5 @@
 #include <iostream>
 #include <iomanip>
-#include <vector>
 #include <cstdlib>
 #include <ctime>
 #include <cmath>
