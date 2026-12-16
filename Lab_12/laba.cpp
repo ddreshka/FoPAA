@@ -10,9 +10,10 @@ void fillArray(int arr[], int m, int k)
 {
     for (int i = 0; i < m; i++) 
     {
-        arr[i] = k + rand() % (2 * k + 1);
+        arr[i] = -k + rand() % (2 * k + 1);
     }
 }
+
 
 // для вывода
 void printArray(const int arr[], int m, const string& name) 
@@ -30,17 +31,27 @@ void printArray(const int arr[], int m, const string& name)
 void printSumMultiplesOf4(const int arr[], int m, const string& name) 
 {
     int sum = 0;
+    bool found = false;
 
     for (int i = 0; i < m; i++) 
     {
         if (arr[i] % 4 == 0) 
         {
             sum += arr[i];
+            found = true;
         }
     }
 
-    cout << "Сумма элементов, кратных 4, в " << name << ": " << sum << endl;
+    if (found) 
+    {
+        cout << "Сумма элементов, кратных 4, в " << name << ": " << sum << endl;
+    } 
+    else 
+    {
+        cout << "В " << name << " нет элементов, кратных 4." << endl;
+    }
 }
+
 
 int main() 
 {
@@ -101,3 +112,7 @@ int main()
 
     return 0;
 }
+
+
+
+// -8 b 8 нет
