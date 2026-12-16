@@ -10,13 +10,13 @@ using namespace std;
             // пробелы для сдвига
             for (int space = 0; space < 9 - i; space++) 
             {
-                std::cout << "  "; 
+                cout << "  "; 
             }
             
             // вывод числа от i до 5
             for (int j = i; j >= 5; j--) 
             {
-                std::cout << j << " ";
+                cout << j << " ";
             }
             
             cout << "\n";
@@ -29,13 +29,13 @@ using namespace std;
             // пробелы для сдвига
             for (int space = 0; space < 9 - i; space++) 
             {
-                std::cout << "  "; 
+                cout << "  "; 
             }
             
             // вывод числа от i до 5
             for (int j = i; j >= 5; j--) 
             {
-                std::cout << j << " ";
+                cout << j << " ";
             }
             
             cout << "\n";
