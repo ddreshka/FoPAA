@@ -64,9 +64,8 @@ void printRangeIndicesAndSum(const double arr[], int n)
 
     cout << "\nМин. элемент (min): " << minVal << endl;
     cout << "Макc. элемент (max): " << maxVal << endl;
-    cout << "Искомый диапазон: [" << rangeStart << ", " << maxVal << "]" << endl;
 
-    cout << "\nИндексы подходящих элементов: ";
+    cout << "\nИндексы подходящих элементов, под искомый диапазон [" << rangeStart << ", " << maxVal << "]: ";
     for (int i = 0; i < n; i++) 
     {
         if (arr[i] >= rangeStart && arr[i] <= maxVal) 
@@ -76,7 +75,7 @@ void printRangeIndicesAndSum(const double arr[], int n)
         }
     }
 
-    cout << "\nСумма этих элементов: " << sum << endl;
+    cout << "\nА сумма этих элементов: " << sum << endl;
 }
 
 int main() 
